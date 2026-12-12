@@ -6,8 +6,8 @@ import { services } from './data/services';
 
 export const domain = business.domain;
 export const routes = [
-  { path: '/', title: 'Service GSM în Botoșani', description: 'Informații clare despre evaluarea și repararea telefoanelor și tabletelor în Botoșani.' },
-  { path: '/reparatii', title: 'Reparații telefoane și tablete în Botoșani', description: 'Explorează tipurile de probleme pentru care poți solicita o evaluare.' },
+  { path: '/', title: 'Service GSM în Botoșani', description: 'Informații despre reparații, folii de protecție și transfer de date între telefoane în Botoșani.' },
+  { path: '/reparatii', title: 'Servicii pentru telefoane în Botoșani', description: 'Explorează reparațiile și serviciile disponibile pentru telefonul tău.' },
   ...services.map(service => ({ path: `/reparatii/${service.slug}`, title: `${service.name} în Botoșani`, description: service.intro, noindex: service.status !== 'confirmed' })),
   { path: '/preturi', title: 'Prețuri reparații telefoane', description: 'Selectează marca, modelul și tipul de reparație. Vezi prețurile confirmate sau pregătește o solicitare de estimare.' },
   { path: '/atelier', title: 'Atelierul nostru', description: 'Descoperă felul în care prezentăm spațiul de lucru al atelierului GSM din Botoșani.' },

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Info, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Info, MessageCircle, TriangleAlert } from 'lucide-react';
 import { brands } from '../data/brands';
 import { prices } from '../data/prices';
 import { services } from '../data/services';
@@ -66,6 +66,7 @@ export default function PricingPage() {
               </select>
             </label>
           </div>
+          {service?.alert && <div className="service-safety-alert" role="note"><TriangleAlert size={24} aria-hidden="true" /><p>{service.alert}</p></div>}
           {isOtherProblem && <div className="other-problem-chat">
             <div className="chat-heading"><MessageCircle size={21} /><div><strong>Spune-ne ce se întâmplă</strong><span>Mesajul se va deschide în WhatsApp.</span></div></div>
             <p className="chat-hint">Descrie problema în cuvintele tale. Poți menționa când a apărut și ce ai observat.</p>

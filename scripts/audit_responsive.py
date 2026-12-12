@@ -35,6 +35,8 @@ async def main():
         await browser.close()
     print(f"Checked {len(WIDTHS)} widths × {len(ROUTES)} routes")
     print("\n".join(issues) if issues else "No horizontal overflow")
+    if issues:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -219,7 +219,11 @@ input,select,textarea{font-size:16px}
   .mobile-menu{padding-top:calc(15px + env(safe-area-inset-top));padding-right:calc(22px + env(safe-area-inset-right));padding-bottom:calc(30px + env(safe-area-inset-bottom));padding-left:calc(22px + env(safe-area-inset-left))}
   .mobile-contact-bar{padding-left:calc(12px + env(safe-area-inset-left));padding-right:calc(12px + env(safe-area-inset-right))}
   .mobile-contact-bar a[href*="wa.me"]{background:#128c4a}
-  body:has(input:focus,select:focus,textarea:focus) .mobile-contact-bar{display:none}
+  body:has(input:focus,select:focus,textarea:focus,.contact-request-form:focus-within,.price-finder:focus-within) .mobile-contact-bar{display:none}
   .lightbox{padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
   .lightbox-inner>img{max-height:calc(100dvh - 180px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 }
+
+.service-safety-alert{display:flex;align-items:flex-start;gap:12px;max-width:580px;margin:22px 0 28px;padding:17px 19px;border:1px solid #e8ba75;border-left:4px solid #cc6b13;border-radius:6px;background:#fff7eb;color:#63350e}
+.service-safety-alert svg{flex:none;color:#b45309}
+.service-safety-alert p{margin:0;color:inherit;font-size:.98rem;line-height:1.55}

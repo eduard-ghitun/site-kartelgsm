@@ -6,10 +6,10 @@ from playwright.async_api import async_playwright
 BASE = "http://127.0.0.1:4173"
 OUT = Path("qa-artifacts")
 ROUTES = [
-    "/", "/reparatii", "/reparatii/inlocuire-display", "/reparatii/inlocuire-baterie",
+    "/", "/reparatii", "/reparatii/inlocuire-folie-display", "/reparatii/inlocuire-baterie",
     "/reparatii/conector-incarcare", "/reparatii/placa-de-baza", "/reparatii/camere-foto",
     "/reparatii/probleme-sunet", "/reparatii/probleme-software",
-    "/reparatii/diagnosticare-telefon", "/reparatii/reparatii-tablete",
+    "/reparatii/diagnosticare-telefon", "/reparatii/transfer-date-telefoane",
     "/reparatii/recuperare-date", "/preturi", "/atelier", "/despre-noi",
     "/contact", "/confidentialitate", "/cookies", "/nu-exista",
 ]
@@ -43,6 +43,19 @@ async def main():
                     await page.wait_for_timeout(1500)
                 await page.evaluate('window.scrollTo(0, 0)')
                 await page.screenshot(path=str(OUT / f"new-{route[1:]}.png"), full_page=True)
+        for route, expected in (
+            ("/reparatii/inlocuire-baterie", "risc de incendiu sau explozie"),
+            ("/reparatii/conector-incarcare", "se descarcă în timp ce este conectat"),
+            ("/reparatii/camere-foto", "LiDAR cu infraroșu"),
+            ("/reparatii/probleme-software", "malware sau viruși"),
+            ("/reparatii/transfer-date-telefoane", "contacte, fotografii și fișiere"),
+        ):
+            await page.goto(BASE + route, wait_until="domcontentloaded")
+            if expected not in (await page.locator("main").text_content() or ""):
+                issues.append(f"Missing updated service copy: {route}")
+        for old, new in (("inlocuire-display", "inlocuire-folie-display"), ("reparatii-tablete", "transfer-date-telefoane")):
+            await page.goto(BASE + "/reparatii/" + old, wait_until="domcontentloaded")
+            await page.wait_for_url("**/reparatii/" + new)
         for width in WIDTHS:
             await page.set_viewport_size({"width": width, "height": 900})
             await page.goto(BASE, wait_until="networkidle")
@@ -60,7 +73,7 @@ async def main():
         await page.get_by_label("Marca telefonului").select_option("altul")
         await page.get_by_label("Scrie marca").fill("Samsung")
         await page.get_by_label("Modelul telefonului").fill("Galaxy S23")
-        await page.get_by_label("Tipul de reparație").select_option("inlocuire-display")
+        await page.get_by_label("Tipul de reparație").select_option("inlocuire-folie-display")
         if "SAMSUNG GALAXY S23" not in (await page.locator(".price-result").text_content()).upper():
             issues.append("Pricing inquiry did not update")
         await page.get_by_label("Marca telefonului").select_option("Apple")
@@ -75,6 +88,7 @@ async def main():
             issues.append("Other problem was not included in the WhatsApp message")
         await page.screenshot(path=str(OUT / "pricing-390.png"), full_page=True)
         await page.goto(BASE + "/contact", wait_until="networkidle")
+        await page.wait_for_function("() => Object.keys(document.querySelector('.contact-request-form') || {}).some(key => key.startsWith('__reactFiber$'))")
         map_frame = page.locator(".contact-map-frame iframe")
         if await map_frame.count() != 1 or "47.7421599" not in (await map_frame.get_attribute("src") or ""):
             issues.append("Contact map does not point to the supplied location")
@@ -86,7 +100,7 @@ async def main():
         await page.get_by_role("button", name="Trimite mesaj").click()
         opened = await page.evaluate("window.__opened")
         if not opened or "Popescu" not in opened or "0712345678" not in opened or "Telefonul%20nu%20se" not in opened:
-            issues.append("Contact form did not prepare a complete WhatsApp message")
+            issues.append(f"Contact form did not prepare a complete WhatsApp message: {opened!r}")
         await page.screenshot(path=str(OUT / "contact-390.png"), full_page=True)
         await page.goto(BASE + "/reparatii/placa-de-baza", wait_until="networkidle")
         await page.get_by_role("link", name="Contactează").click()
@@ -116,6 +130,8 @@ async def main():
     print("Issues:", issues[:12] or "none")
     if len(issues) > 12:
         print(f"... and {len(issues) - 12} more")
+    if issues:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -34,7 +34,7 @@ Replace the placeholder SVGs in these folders with photographs of the actual bus
 | Folder | Needed photograph |
 | --- | --- |
 | `src/assets/images/hero/` | Real workbench photo supplied; a technician at work would be useful later |
-| `src/assets/images/services/` | A close view of an actual display replacement is still needed; the current featured image shows the real microscope |
+| `src/assets/images/services/` | The transfer of data between phones uses a clearly labeled illustrative image; replace it with a real service photo if available |
 | `src/assets/images/workshop/` | Real workbench photo is used through the shared equipment data |
 | `src/assets/images/equipment/` | Real microscope photo supplied; other named equipment can be added after confirmation |
 | `src/assets/images/store/` | Real interior photo supplied; exterior storefront photo is still needed |
