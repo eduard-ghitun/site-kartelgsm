@@ -1,3 +1,8 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/reparatii/inlocuire-display", "destination": "/reparatii/inlocuire-folie-display", "permanent": true },
+    { "source": "/reparatii/reparatii-tablete", "destination": "/reparatii/transfer-date-telefoane", "permanent": true }
+  ]
 }

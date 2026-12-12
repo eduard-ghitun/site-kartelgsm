@@ -6,6 +6,7 @@ import PricingPage from './pages/PricingPage';
 import WorkshopPage from './pages/WorkshopPage';
 import { AboutPage, ContactPage, PrivacyPage, CookiesPage, NotFoundPage } from './pages/OtherPages';
 
+
 export default function App() { return <SiteShell><Routes>
   <Route path="/" element={<HomePage />} />
   <Route path="/reparatii" element={<RepairsPage />} />

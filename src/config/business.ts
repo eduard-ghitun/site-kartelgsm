@@ -5,8 +5,8 @@ type BusinessConfig = {
   domain: string; warranty: string; social: { facebook: string; instagram: string; tiktok: string };
 };
 export const business: BusinessConfig = {
-  name: 'Kartel GSM', // Inferred from the project folder; confirm with the owner.
-  nameConfirmed: false,
+  name: 'Kartel GSM',
+  nameConfirmed: true,
   phone: '',
   whatsapp: '40742222213',
   whatsappDisplay: '0742 222 213',
@@ -17,7 +17,7 @@ export const business: BusinessConfig = {
   mapsUrl: 'https://www.google.com/maps/place/Strada+V%C3%A2rnav+17,+710161+Boto%C8%99ani/@47.7421635,26.6486024,558m/data=!3m2!1e3!4b1!4m6!3m5!1s0x4734e9642fcb56a7:0x3e3cc91beab4fbe9!8m2!3d47.7421599!4d26.6511773!16s%2Fg%2F11zxz0n1vj?entry=ttu',
   mapsEmbedUrl: 'https://www.google.com/maps?q=47.7421599%2C26.6511773&z=17&output=embed',
   googleBusinessUrl: '',
-  domain: '',
+  domain: 'https://www.servicekartelgsm.ro',
   warranty: '',
   social: { facebook: 'https://www.facebook.com/daniel.ghitun', instagram: '', tiktok: 'https://www.tiktok.com/@kartelgsmdaniel' },
 };

@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ChevronRight, MessageCircle, Phone, MapPin } from 'lucide-react';
 import { business, phoneHref, whatsappHref } from '../config/business';
+import { canonicalUrl, pageStructuredData } from '../seo';
 
-export function Seo({ title, description, breadcrumbs, noindex = false }: { title: string; description: string; breadcrumbs?: { name: string; path: string }[]; noindex?: boolean }) {
+export function Seo({ title, description, noindex = false }: { title: string; description: string; breadcrumbs?: { name: string; path: string }[]; noindex?: boolean }) {
   const location = useLocation();
   useEffect(() => {
-    const origin = business.domain ? business.domain.replace(/\/$/, '') : window.location.origin;
-    const canonical = `${origin}${location.pathname}`;
+    const canonical = canonicalUrl(location.pathname);
     document.title = `${title} | ${business.name}`;
     const setMeta = (selector: string, attr: string, value: string) => {
       let tag = document.querySelector<HTMLMetaElement>(selector);
@@ -21,14 +21,15 @@ export function Seo({ title, description, breadcrumbs, noindex = false }: { titl
     setMeta('meta[property="og:url"]', 'property', canonical);
     setMeta('meta[name="robots"]', 'name', noindex ? 'noindex,follow' : 'index,follow');
     let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
-    link.href = canonical;
-    const nodes: object[] = [];
-    if (business.nameConfirmed && business.address && business.phone) nodes.push({ '@context': 'https://schema.org', '@type': 'LocalBusiness', name: business.name, telephone: business.phone, address: { '@type': 'PostalAddress', streetAddress: business.address, addressLocality: business.city, addressCountry: 'RO' }, url: canonical });
-    if (breadcrumbs && breadcrumbs.length) nodes.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.name, item: `${origin}${crumb.path}` })) });
+    if (noindex) link?.remove();
+    else {
+      if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
+      link.href = canonical;
+    }
+    const nodes = noindex ? [] : pageStructuredData(location.pathname);
     const script = document.createElement('script'); script.type = 'application/ld+json'; script.id = 'page-schema'; script.textContent = JSON.stringify(nodes.length === 1 ? nodes[0] : nodes); document.head.querySelector('#page-schema')?.remove(); if (nodes.length) document.head.appendChild(script);
     return () => { document.head.querySelector('#page-schema')?.remove(); };
-  }, [title, description, location.pathname, breadcrumbs, noindex]);
+  }, [title, description, location.pathname, noindex]);
   return null;
 }
 

@@ -6,6 +6,7 @@ import { prices } from '../data/prices';
 import { services } from '../data/services';
 import { whatsappHref } from '../config/business';
 import { Breadcrumbs, CopyMessage, SectionHeading, Seo } from '../components/Shared';
+import { staticSeo } from '../seo';
 
 export default function PricingPage() {
   const [brandChoice, setBrandChoice] = useState('');
@@ -27,7 +28,7 @@ export default function PricingPage() {
   const whatsapp = whatsappHref(message);
 
   return <>
-    <Seo title="Prețuri reparații telefoane" description="Selectează marca, modelul și tipul de reparație. Vezi prețurile confirmate sau pregătește o solicitare de estimare." breadcrumbs={[{ name: 'Acasă', path: '/' }, { name: 'Prețuri', path: '/preturi' }]} />
+    <Seo {...staticSeo.pricing} breadcrumbs={[{ name: 'Acasă', path: '/' }, { name: 'Prețuri', path: '/preturi' }]} />
     <section className="page-hero page-hero-light">
       <div className="container">
         <Breadcrumbs items={[{ name: 'Prețuri' }]} />

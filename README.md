@@ -16,16 +16,17 @@ npm run build
 npm run preview
 ```
 
-`npm run build` type checks the project, builds the browser bundle, prerenders the known routes to HTML, writes a static `404.html`, and creates `sitemap.xml` once a real domain is configured. The `vercel.json` file enables clean direct URLs on Vercel.
+`npm run build` type checks the project, builds the browser bundle, prerenders the public routes to HTML with page-specific SEO metadata and JSON-LD, writes a static `404.html`, and creates `sitemap.xml` and `robots.txt`. The `vercel.json` file enables clean direct URLs on Vercel.
 
 ## Update before launch
 
-1. **Business details:** Edit [`src/config/business.ts`](src/config/business.ts). The supplied address, hours, WhatsApp number, Facebook, and TikTok links are already entered. Confirm the business name, then set `nameConfirmed: true`. Add a voice-call number, email, Google Maps URL, Google Business Profile URL, domain, and warranty details only after verification. Actions without configured contact details stay hidden. Add legal operator details to the privacy page.
-2. **Services:** Review each entry in [`src/data/services.ts`](src/data/services.ts). Set `status: 'confirmed'` only for services actually offered, and revise symptoms/copy as needed. Draft service pages carry `noindex`; confirmed pages become eligible for the sitemap.
+1. **Business details:** Edit [`src/config/business.ts`](src/config/business.ts). The storefront name, supplied address, hours, WhatsApp number, Facebook and TikTok links, Google Maps URL, and canonical domain are configured. Verify these details before publication. Add a voice-call number, email, Google Business Profile URL, and warranty details only after verification. Actions without configured contact details stay hidden. Add legal operator details to the privacy page.
+2. **Services:** Review each entry in [`src/data/services.ts`](src/data/services.ts). Set `status: 'confirmed'` only for services actually offered, and revise symptoms/copy as needed. All publicly linked service pages are indexable; the editorial status does not control SEO indexing.
 3. **Prices and supported devices:** Add owner-approved rows to [`src/data/prices.ts`](src/data/prices.ts) and confirmed brands/models to [`src/data/brands.ts`](src/data/brands.ts). No prices or durations are invented. The price finder can prepare a message for unlisted repairs.
 4. **Equipment:** Replace the draft items in [`src/data/equipment.ts`](src/data/equipment.ts) with identified equipment names, accurate descriptions, benefits, and real photographs.
 5. **Reviews:** Add only verified customer reviews to [`src/data/reviews.ts`](src/data/reviews.ts). The reviews section stays hidden while the list is empty.
 6. **FAQ:** Confirm the answers in [`src/data/faq.ts`](src/data/faq.ts), especially diagnosis charges, appointment policy, data handling, and warranty.
+7. **Analytics:** The React integration for Vercel Web Analytics is included. Enable Web Analytics for this project in the Vercel dashboard after deployment to receive visit data.
 
 ## Photographs
 
@@ -52,9 +53,11 @@ Run `python scripts/check_site.py` while the production preview is available at 
 
 Run `python scripts/check_accessibility.py` against the same preview for automated WCAG checks on representative pages at mobile and desktop widths. This is a spot check and does not replace a full manual accessibility review.
 
+Run `python scripts/check_seo.py` after `npm run build` to validate the 18 sitemap entries, robots reference, unique titles and descriptions, canonical URLs, indexability, and LocalBusiness JSON-LD in the prerendered output.
+
 ## Deploy on Vercel
 
-Import this repository as a Vite project. Use `npm run build` as the build command and `dist` as the output directory. Set the final `https://` origin in `business.domain` before building so canonical URLs and `sitemap.xml` use the real site address. Complete and confirm the business details and photographs above before publishing. The build outputs static HTML for every listed route and a root `404.html`; `vercel.json` enables extensionless URLs.
+Import this repository as a Vite project. Use `npm run build` as the build command and `dist` as the output directory. The configured canonical origin is `https://www.servicekartelgsm.ro`; update it in `business.domain` if the production domain changes. Complete and confirm the business details and photographs above before publishing. The build outputs static HTML for every listed route and a root `404.html`; `vercel.json` enables extensionless URLs.
 
-Review the privacy and cookies text with the business owner before publication. Update it if analytics, forms, or other external services are introduced. A valid XML sitemap and canonical URLs require `business.domain` to be set to the final `https://` origin.
+Review the privacy and cookies text with the business owner before publication. Update it if analytics, forms, or other external services are introduced.
 # site-kartelgsm

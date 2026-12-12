@@ -8,6 +8,7 @@ import { faq } from '../data/faq';
 import { prices } from '../data/prices';
 import { reviews } from '../data/reviews';
 import { services } from '../data/services';
+import { staticSeo } from '../seo';
 import { ContactActions, FaqList, GalleryCounter, PlaceholderImage, SectionHeading, Seo } from '../components/Shared';
 import heroImage from '../assets/images/hero/atelier-masa-de-lucru-1600.webp';
 import heroSmall from '../assets/images/hero/atelier-masa-de-lucru-960.webp';
@@ -24,7 +25,7 @@ export default function HomePage() {
   const next = () => setSlide((slide + 1) % equipment.length);
   const whatsapp = whatsappHref('Bună ziua! Aș dori informații despre o reparație.');
   return <>
-    <Seo title="Service GSM în Botoșani" description="Informații despre reparații, folii de protecție și transfer de date între telefoane în Botoșani. Explorează serviciile, atelierul și opțiunile de contact." />
+    <Seo {...staticSeo.home} />
     <section className="hero">
       <div className="hero-content">
         <motion.div initial={reducedMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45 }}>
