@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.server/
+qa-artifacts/
+*.tsbuildinfo
+.env
+.env.*
