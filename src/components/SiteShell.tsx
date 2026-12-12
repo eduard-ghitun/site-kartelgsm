@@ -16,7 +16,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const location = useLocation();
 
-  useEffect(() => { setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'instant' }); }, [location.pathname]);
+  useEffect(() => { setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'auto' }); }, [location.pathname]);
   useEffect(() => {
     const update = () => setCompact(window.scrollY > 24);
     update(); window.addEventListener('scroll', update, { passive: true });
@@ -34,9 +34,16 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       }
     };
     document.addEventListener('keydown', keydown);
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousRootOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     closeRef.current?.focus();
-    return () => { document.removeEventListener('keydown', keydown); document.body.style.overflow = ''; };
+    return () => {
+      document.removeEventListener('keydown', keydown);
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousRootOverflow;
+    };
   }, [menuOpen]);
 
   const whatsapp = whatsappHref('Bună ziua! Aș dori informații despre o reparație.');
